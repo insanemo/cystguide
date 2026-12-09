@@ -1,0 +1,14 @@
+{
+  "name": "Pancreatic Cyst Guide",
+  "short_name": "Cyst Guide",
+  "description": "Offline guideline comparison for pancreatic cyst management. Data stays on the device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b5d63",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

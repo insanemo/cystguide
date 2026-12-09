@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Pancreatic Cyst Guide</title>
+<meta name="claude:search" content="An offline clinical decision-support form for pancreatic cysts. You enter cyst size, worrisome and high-risk features and EUS fluid results, and it shows side-by-side management recommendations from Kyoto 2024, Fukuoka 2017, European 2018, AGA, ACG and ASGE guidelines, each with section citations. Clean white clinical layout with a teal accent; works like a guideline comparison calculator.">
+<meta name="theme-color" content="#0b5d63">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cyst Guide">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9"/><circle cx="20" cy="20" r="10.5"/><circle cx="23.5" cy="17" r="3.2"/></svg>
+    <div>
+      <h1>Pancreatic cyst guide</h1>
+      <p class="tag">Guideline recommendations side by side. Everything stays on this device.</p>
+    </div>
+  </div>
+  <nav class="topnav">
+    <button type="button" id="btnNew" class="ghost">New case</button>
+    <button type="button" id="btnCases" class="ghost">Saved cases</button>
+    <button type="button" id="btnAbout" class="ghost">About</button>
+  </nav>
+</header>
+
+<p class="privacy" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3z"/><path class="tick" d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><strong>Your data stays on your device.</strong> Nothing you enter is uploaded to our servers or anywhere else. All processing happens on this device, and saved cases are kept only in this browser.</span></p>
+<p class="disclaimer" role="note"><strong>Clinical decision support only.</strong> This tool summarises published guidelines and does not replace clinical judgement, multidisciplinary review or the original documents. Enter no names, record numbers, dates of birth or other identifiers.</p>
+
+<main class="wrap">
+<form id="f" class="form" autocomplete="off" novalidate>
+
+  <fieldset>
+    <legend>Patient</legend>
+    <div class="row3">
+      <label>Age<input name="age" type="number" inputmode="numeric" min="0" max="90" step="1" placeholder="years"></label>
+      <label>Sex<select name="sex"><option value="">Not stated</option><option value="F">Female</option><option value="M">Male</option></select></label>
+    </div>
+    <p class="hint" id="ageHint" hidden>Ages over 89 count as identifiers under HIPAA, so the app stores them as 90.</p>
+    <label class="chk"><input type="checkbox" name="comorbid"> Significant comorbidity / not a surgical candidate</label>
+    <label class="chk"><input type="checkbox" name="familyHistory"> Family history of pancreatic cancer</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Treatment status</legend>
+    <div class="seg" role="radiogroup" aria-label="Treatment status">
+      <label class="chk"><input type="radio" name="status" value="" checked> Not resected</label>
+      <label class="chk"><input type="radio" name="status" value="resected"> After resection</label>
+    </div>
+    <div class="postonly">
+      <div class="row2">
+        <label>Worst grade on final pathology<select name="grade"><option value="">Not stated</option><option value="lgd">Low or intermediate-grade dysplasia</option><option value="hgd">High-grade dysplasia</option><option value="invasive">Invasive carcinoma</option></select></label>
+        <label>Resection margin<select name="margin"><option value="">Not stated</option><option value="negative">Negative</option><option value="lgd">LGD at margin</option><option value="hgd">HGD or cancer at margin</option></select></label>
+        <label>Extent<select name="extent"><option value="partial">Partial pancreatectomy</option><option value="total">Total pancreatectomy</option></select></label>
+        <label>IPMN subtype<select name="subtype"><option value="unknown">Not stated</option><option value="gastric">Gastric</option><option value="intestinal">Intestinal</option><option value="pancreatobiliary">Pancreatobiliary</option><option value="oncocytic">Oncocytic</option></select></label>
+        <label>Years since resection<input name="yearsSince" type="text" inputmode="decimal" placeholder="e.g. 1.5"></label>
+      </div>
+      <label class="chk"><input type="checkbox" name="remnantCyst"> Cyst in the remnant pancreas (describe it below)</label>
+      <p class="hint">In this mode the sections below describe the remnant pancreas.</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend id="cystLegend">Cyst</legend>
+    <label><span id="typeLabel">Presumed cyst type</span>
+      <select name="type">
+        <option value="unknown">Indeterminate / not yet classified</option>
+        <option value="bd-ipmn">Branch-duct IPMN</option>
+        <option value="md-ipmn">Main-duct IPMN</option>
+        <option value="mixed-ipmn">Mixed-type IPMN</option>
+        <option value="mcn">Mucinous cystic neoplasm (MCN)</option>
+        <option value="scn">Serous cystic neoplasm (SCN)</option>
+        <option value="spn">Solid pseudopapillary neoplasm (SPN)</option>
+        <option value="pnet">Cystic neuroendocrine tumour</option>
+        <option value="pseudocyst">Pseudocyst</option>
+      </select>
+    </label>
+    <div class="row2">
+      <label>Largest cyst size<input name="size" type="text" placeholder="e.g. 2.3 cm or 23 mm"><span class="parsed" data-for="size"></span></label>
+      <label>Location<select name="location"><option value="">Not stated</option><option value="head">Head / uncinate</option><option value="body-tail">Neck, body or tail</option><option value="diffuse">Diffuse / multifocal</option></select></label>
+    </div>
+    <div class="row2">
+      <label>Main pancreatic duct (mm)<input name="mpdMm" type="text" inputmode="decimal" placeholder="e.g. 4"></label>
+      <label>Years stable on surveillance<input name="stableYears" type="text" inputmode="decimal" placeholder="no change, no WF"></label>
+    </div>
+    <div class="sub">
+      <p class="subhead">Growth</p>
+      <div class="row3">
+        <label>Prior size<input name="priorSize" type="text" placeholder="e.g. 18 mm"><span class="parsed" data-for="priorSize"></span></label>
+        <label>Months ago<input name="priorMonths" type="text" inputmode="decimal" placeholder="e.g. 12"></label>
+        <label>or rate (mm/yr)<input name="growthRate" type="text" inputmode="decimal" placeholder="optional"></label>
+      </div>
+      <p class="parsed" id="growthOut"></p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Symptoms and labs</legend>
+    <label class="chk"><input type="checkbox" name="jaundice"> Obstructive jaundice from the cyst</label>
+    <label class="chk"><input type="checkbox" name="pancreatitis"> Acute pancreatitis from the cyst</label>
+    <label class="chk"><input type="checkbox" name="recurrentPancreatitis"> Repeated pancreatitis affecting quality of life</label>
+    <label class="chk"><input type="checkbox" name="newDM"> New-onset or acutely worse diabetes (past year)</label>
+    <label class="chk"><input type="checkbox" name="symptomatic"> Other symptoms from the cyst (pain, compression)</label>
+    <div class="row2">
+      <label>Serum CA19-9 (U/mL)<input name="ca199" type="text" inputmode="decimal" placeholder="value"></label>
+      <label class="chk tight"><input type="checkbox" name="ca199Elevated"> Raised, value unknown</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Imaging features (CT / MRI)</legend>
+    <div class="row2 al">
+      <label class="chk"><input type="checkbox" name="mn"> Enhancing mural nodule</label>
+      <label>Nodule size (mm)<input name="mnMm" type="text" inputmode="decimal" placeholder="mm"></label>
+    </div>
+    <label class="chk"><input type="checkbox" name="solid"> Solid component or mass</label>
+    <label class="chk"><input type="checkbox" name="thickWall"> Thickened or enhancing cyst wall</label>
+    <label class="chk"><input type="checkbox" name="abruptMpd"> Abrupt duct calibre change with distal atrophy</label>
+    <label class="chk"><input type="checkbox" name="lymph"> Lymphadenopathy</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>EUS and cyst fluid</legend>
+    <label class="chk"><input type="checkbox" name="eusDone"> EUS performed</label>
+    <div class="eus">
+      <div class="row2">
+        <label>Size on EUS<input name="eusSize" type="text" placeholder="e.g. 25 mm"><span class="parsed" data-for="eusSize"></span></label>
+        <label>Mural nodule height (mm)<input name="eusMnMm" type="text" inputmode="decimal" placeholder="mm"></label>
+      </div>
+      <label class="chk"><input type="checkbox" name="eusMn"> Definite mural nodule on EUS</label>
+      <label class="chk"><input type="checkbox" name="eusMpdInvolved"> Main duct features suspicious for involvement</label>
+      <div class="row2">
+        <label>CEA (ng/mL)<input name="cea" type="text" inputmode="decimal"></label>
+        <label>Amylase (U/L)<input name="amylase" type="text" inputmode="decimal"></label>
+        <label>Lipase (U/L)<input name="lipase" type="text" inputmode="decimal"></label>
+        <label>Glucose (mg/dL)<input name="glucose" type="text" inputmode="decimal"></label>
+      </div>
+      <label>Cytology
+        <select name="cytology">
+          <option value="not-done">Not done</option>
+          <option value="nondiagnostic">Non-diagnostic / acellular</option>
+          <option value="negative">Negative for malignancy</option>
+          <option value="atypical">Atypical, not further specified</option>
+          <option value="suspicious">Suspicious for HGD or malignancy</option>
+          <option value="positive">Positive for HGD or adenocarcinoma</option>
+        </select>
+      </label>
+      <p class="subhead">Molecular</p>
+      <div class="row2">
+        <label>KRAS<select name="kras" class="mol"></select></label>
+        <label>GNAS<select name="gnas" class="mol"></select></label>
+        <label>VHL<select name="vhl" class="mol"></select></label>
+        <label>TP53 / SMAD4 / CDKN2A / PIK3CA<select name="hgdMut" class="mol"></select></label>
+      </div>
+    </div>
+  </fieldset>
+</form>
+
+<section class="results" id="recs" aria-live="polite">
+  <div class="reshead">
+    <h2>Recommendations</h2>
+    <div class="btns">
+      <button type="button" id="btnSave">Save case</button>
+      <button type="button" id="btnCopy" class="ghost">Copy summary</button>
+    </div>
+  </div>
+  <div id="caseNotes"></div>
+  <ol id="compare" class="compare"></ol>
+  <div id="fluid"></div>
+  <div id="cards"></div>
+  <p class="legend"><span class="flag verify">verify</span> not yet checked against the original figure · <span class="flag interp">app choice</span> guideline is vague, coding choice made · <span class="flag gap">not addressed</span> guideline is silent</p>
+</section>
+</main>
+
+<dialog id="dlgCases">
+  <div class="dlg">
+    <h2>Saved cases</h2>
+    <p class="hint">Stored only in this browser on this device. Labels must not identify the patient.</p>
+    <ul id="caseList" class="caselist"></ul>
+    <div class="btns wrapbtns">
+      <button type="button" id="btnExport" class="ghost">Export file</button>
+      <label class="button ghost">Import file<input type="file" id="fileImport" accept="application/json,.json" hidden></label>
+      <button type="button" id="btnClearAll" class="danger">Delete all</button>
+      <button type="button" class="close">Close</button>
+    </div>
+    <textarea id="exportText" class="exporttext" readonly hidden></textarea>
+  </div>
+</dialog>
+
+<dialog id="dlgSave">
+  <form class="dlg" id="saveForm">
+    <h2>Save case</h2>
+    <label>Label<input id="saveLabel" type="text" maxlength="40" placeholder="e.g. 2 cm BD-IPMN follow-up" required></label>
+    <p class="hint">Do not use names, initials, record numbers or dates.</p>
+    <div class="btns"><button type="submit">Save</button><button type="button" class="ghost close">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgConfirm">
+  <div class="dlg">
+    <p id="confirmText"></p>
+    <div class="btns"><button type="button" id="confirmYes" class="danger">Delete</button><button type="button" class="ghost close">Cancel</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlgAbout">
+  <div class="dlg about">
+    <h2>About this tool</h2>
+    <p>The app applies each guideline's own criteria to the features you enter and shows where they agree and differ. Each finding and action cites the guideline section it comes from. It is for clinicians, as decision support. It does not diagnose and is not a medical device.</p>
+    <h3>Privacy</h3>
+    <p>Nothing you enter leaves this device. The app makes no network requests, has no analytics, and stores saved cases only in this browser's local storage. Clearing browser data deletes them. Patient details are limited to age, sex, a comorbidity box and a family-history box; ages over 89 are stored as 90.</p>
+    <h3>Guidelines</h3>
+    <ul class="refs">
+      <li><b>Kyoto 2024.</b> Ohtsuka T, et al. International evidence-based Kyoto guidelines for the management of IPMN. Pancreatology 2024;24:255–270.</li>
+      <li><b>Fukuoka 2017.</b> Tanaka M, et al. Revisions of international consensus Fukuoka guidelines for the management of IPMN. Pancreatology 2017;17:738–753. Superseded by Kyoto 2024.</li>
+      <li><b>European 2018.</b> European Study Group on Cystic Tumours of the Pancreas. European evidence-based guidelines on pancreatic cystic neoplasms. Gut 2018;67:789–804. Endorsed by ESGE; ESGE has no separate cyst guideline.</li>
+      <li><b>AGA 2015.</b> Vege SS, et al. AGA Institute guideline on the diagnosis and management of asymptomatic neoplastic pancreatic cysts. Gastroenterology 2015;148:819–822.</li>
+      <li><b>AGA 2026 update</b> (shown together with AGA 2015 as one "AGA" result). Das KK, et al. AGA Clinical Practice Update on surveillance of pancreatic cystic lesions in older adults. Clin Gastroenterol Hepatol 2026. Expert advice, not a guideline.</li>
+      <li><b>ACG 2018.</b> Elta GH, et al. ACG clinical guideline: diagnosis and management of pancreatic cysts. Am J Gastroenterol 2018;113:464–479.</li>
+      <li><b>ASGE 2016.</b> ASGE Standards of Practice Committee. The role of endoscopy in the diagnosis and treatment of cystic pancreatic neoplasms. Gastrointest Endosc 2016;84:1–9.</li>
+    </ul>
+    <h3>Limits of version 1</h3>
+    <ul>
+      <li>After resection, the remnant cyst is assessed as a presumed branch-duct IPMN when the resected lesion was an IPMN.</li>
+      <li>The one comorbidity box stands for both "significant comorbidity" (European 2018) and "not a surgical candidate" (AGA, ACG).</li>
+      <li>Items marked <span class="flag verify">verify</span> still need checking against the original figure.</li>
+    </ul>
+    <p class="hint" id="version"></p>
+    <div class="btns"><button type="button" class="close">Close</button></div>
+  </div>
+</dialog>
+
+<a href="#recs" class="jump" id="jump">See recommendations</a>
+<footer class="foot"><p><strong>Privacy:</strong> no data is uploaded to our servers. Everything you enter stays on your device and is processed on your device. The app makes no network requests after it loads, and saved cases live only in this browser's local storage.</p><p>Clinical decision support only. Not a substitute for clinical judgement or the original guidelines.</p></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,8 +1,9 @@
 /* UI for the pancreatic cyst guide. All data stays in this browser (localStorage). No network calls. */
 {
-  const APP_VERSION = '0.2.0 (2026-12-09)';
+  const APP_VERSION = '0.3.0 (2026-12-09)';
   const KEY_CASES = 'pcyst.cases.v1';
   const KEY_DRAFT = 'pcyst.draft.v1';
+  const KEY_AP = 'pcyst.ap.v1';
   const R = window.CystRules;
   const f = document.getElementById('f');
   const $ = (id) => document.getElementById(id);
@@ -76,7 +77,7 @@
     const blank = !c.resected && c.sizeMm === null && ev.results.every((r) => r.findings.length === 0) && c.fluid.items.length === 0 && !c.comorbid && ['unknown', 'bd-ipmn', 'md-ipmn', 'mixed-ipmn'].includes(c.type);
     if (blank) {
       $('compare').innerHTML = '<li class="na"><span class="hl">Recommendations appear here as you fill in the form. Start with the cyst type and size.</span></li>';
-      $('fluid').innerHTML = ''; $('cards').innerHTML = '';
+      $('fluid').innerHTML = ''; $('cards').innerHTML = ''; $('apBox').hidden = true;
       store.set(KEY_DRAFT, raw);
       return;
     }
@@ -87,6 +88,7 @@
     $('fluid').innerHTML = fl.items.length ? `<div class="fluidbox"><h3>Cyst fluid and molecular results</h3>${fl.summary ? `<p class="sum">${esc(fl.summary)}</p>` : ''}<ul>${fl.items.map((i) => `<li>${esc(i.text)}${flagHtml(i.flag)}${citeHtml(i.cite)}</li>`).join('')}</ul></div>` : '';
 
     $('cards').innerHTML = res.map(card).join('');
+    renderAP();
     store.set(KEY_DRAFT, raw);
   }
 
@@ -99,6 +101,30 @@
     return `<article class="card cat-${r.category}" id="g-${r.id}"><header><h3>${esc(r.name)}</h3><span class="pill cat-${r.category}">${esc(R.CATS[r.category].label)}</span></header>
       <p class="sub2">${esc(r.sub)}${r.scope ? ' ' + esc(r.scope) : ''}</p><p class="head">${esc(r.headline)}</p>${finds}${acts}${surv}${rem}${notes}</article>`;
   }
+
+  // ---- assessment / plan block ----
+  const apPrefs = store.get(KEY_AP, { g: 'kyoto', cite: false, cds: true });
+  $('apGuide').value = apPrefs.g; $('apCite').checked = !!apPrefs.cite; $('apCds').checked = apPrefs.cds !== false;
+  function renderAP() {
+    if (!lastEval || !window.CystAP) return;
+    $('apBox').hidden = false;
+    $('apText').textContent = window.CystAP.build(lastEval, $('apGuide').value, { cite: $('apCite').checked, cds: $('apCds').checked });
+  }
+  for (const id of ['apGuide', 'apCite', 'apCds']) {
+    $(id).addEventListener('change', () => {
+      store.set(KEY_AP, { g: $('apGuide').value, cite: $('apCite').checked, cds: $('apCds').checked });
+      renderAP();
+    });
+  }
+  $('apCopy').addEventListener('click', async () => {
+    const text = $('apText').textContent;
+    try { await navigator.clipboard.writeText(text); toast('Assessment and plan copied'); }
+    catch (e) {
+      const sel = window.getSelection(), rg = document.createRange();
+      rg.selectNodeContents($('apText')); sel.removeAllRanges(); sel.addRange(rg);
+      toast('Text selected: press copy on your keyboard or device');
+    }
+  });
 
   function summaryText() {
     if (!lastEval) return '';

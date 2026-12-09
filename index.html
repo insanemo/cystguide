@@ -173,6 +173,21 @@
   </div>
   <div id="caseNotes"></div>
   <ol id="compare" class="compare"></ol>
+  <section class="apbox" id="apBox" hidden>
+    <div class="aphead">
+      <h3>Assessment and plan for the chart</h3>
+      <label class="apsel">Guideline<select id="apGuide">
+        <option value="kyoto">Kyoto 2024</option><option value="fukuoka">Fukuoka 2017</option><option value="european">European 2018</option>
+        <option value="aga">AGA</option><option value="acg">ACG 2018</option><option value="asge">ASGE 2016</option></select></label>
+    </div>
+    <div class="apopts">
+      <label class="chk"><input type="checkbox" id="apCite"> Include citations</label>
+      <label class="chk"><input type="checkbox" id="apCds" checked> Add decision-support statement</label>
+    </div>
+    <pre id="apText" class="aptext" tabindex="0" aria-label="Assessment and plan text"></pre>
+    <div class="btns"><button type="button" id="apCopy">Copy assessment and plan</button></div>
+    <p class="hint">Plain text for pasting into the EMR. Contains only the findings entered here, age and sex. Review and edit before signing.</p>
+  </section>
   <div id="fluid"></div>
   <div id="cards"></div>
   <p class="legend"><span class="flag verify">verify</span> not yet checked against the original figure · <span class="flag interp">app choice</span> guideline is vague, coding choice made · <span class="flag gap">not addressed</span> guideline is silent</p>
@@ -242,6 +257,7 @@
 <div id="toast" class="toast" role="status" hidden></div>
 
 <script src="rules.js"></script>
+<script src="ap.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

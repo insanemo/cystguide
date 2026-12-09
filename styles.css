@@ -120,3 +120,11 @@ dialog::backdrop{background:rgba(10,20,22,.5)}
 .foot{border-top:1px solid var(--rule);padding:16px max(4vw,16px) 80px;font-size:13px;color:var(--mute);max-width:1360px;margin:0 auto}
 .foot p{margin:4px 0}
 @media print{.privacy{display:none}}
+
+.apbox{border:2px solid var(--teal);border-radius:12px;padding:12px 14px;margin:14px 0}
+.aphead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:end;justify-content:space-between}
+.aphead h3{margin:0;flex-basis:100%}
+.apsel{margin:0;min-width:12em}
+.apopts{display:flex;flex-wrap:wrap;gap:0 20px}
+.aptext{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:8px 0;max-height:420px;overflow:auto}
+@media print{.apbox .btns,.apbox .apopts,.apbox .hint,.apsel{display:none}}

@@ -115,7 +115,7 @@ dialog::backdrop{background:rgba(10,20,22,.5)}
 .remnant{border:1px dashed var(--rule);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:15px}
 .remnant .pill{margin-left:6px}
 
-.privacy{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px max(4vw,16px);font-size:14px;border-bottom:1px solid var(--rule);background:var(--bg)}
+.privacy-old{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px max(4vw,16px);font-size:14px;border-bottom:1px solid var(--rule);background:var(--bg)}
 .privacy svg{width:20px;height:20px;flex:none;margin-top:1px}.privacy path{fill:var(--teal)}.privacy .tick{fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .foot{border-top:1px solid var(--rule);padding:16px max(4vw,16px) 80px;font-size:13px;color:var(--mute);max-width:1360px;margin:0 auto}
 .foot p{margin:4px 0}
@@ -132,3 +132,22 @@ dialog::backdrop{background:rgba(10,20,22,.5)}
 textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;resize:vertical}
 .fbwarn{background:var(--x0);border-radius:8px;padding:8px 10px;font-size:14px;margin:4px 0 8px}
 .fbstatus{font-size:14px;min-height:1.2em;margin:6px 0}.fbstatus.ok{color:var(--teal);font-weight:650}.fbstatus.warn{color:var(--c-surgery)}
+
+.notice{border-bottom:1px solid var(--rule);background:var(--tealbg);font-size:14px}
+.notice summary{display:flex;align-items:center;gap:8px;padding:8px max(4vw,16px);cursor:pointer;list-style:none;min-height:40px}
+.notice summary::-webkit-details-marker{display:none}
+.notice summary .more{margin-left:auto;color:var(--teal);text-decoration:underline;white-space:nowrap}
+.notice[open] summary .more{visibility:hidden}
+.notice p{margin:0;padding:0 max(4vw,16px) 10px}
+.shield{width:18px;height:18px;flex:none}.shield path{fill:var(--teal)}.shield .tick{fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.notice .shield .tick{stroke:var(--tealbg)}
+.shield.big{width:22px;height:22px;vertical-align:-5px}
+@media(max-width:600px){
+  .top{padding:10px 16px 8px;gap:8px}
+  .tag,.long{display:none}
+  h1{font-size:19px}
+  .logo{width:32px;height:32px}
+  .topnav{flex-wrap:nowrap;gap:6px;width:100%;overflow-x:auto}
+  .topnav button{min-height:38px;padding:0 10px;font-size:14px;flex:1 0 auto}
+  .wrap{padding-top:14px}
+}

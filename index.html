@@ -26,14 +26,26 @@
   </div>
   <nav class="topnav">
     <button type="button" id="btnNew" class="ghost">New case</button>
-    <button type="button" id="btnCases" class="ghost">Saved cases</button>
+    <button type="button" id="btnCases" class="ghost">Saved<span class="long"> cases</span></button>
     <button type="button" id="btnAbout" class="ghost">About</button>
     <button type="button" id="btnFeedback" class="ghost js-feedback" hidden>Feedback</button>
   </nav>
 </header>
 
-<p class="privacy" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3z"/><path class="tick" d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><strong>Your data stays on your device.</strong> Nothing you enter is uploaded to our servers or anywhere else. All processing happens on this device, and saved cases are kept only in this browser. We count anonymous page visits only, with no cookies.</span></p>
-<p class="disclaimer" role="note"><strong>Clinical decision support only.</strong> This tool summarises published guidelines and does not replace clinical judgement, multidisciplinary review or the original documents. Enter no names, record numbers, dates of birth or other identifiers.</p>
+<details class="notice">
+  <summary><svg class="shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3z"/><path class="tick" d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>On-device only · Decision support</span><span class="more">Details</span></summary>
+  <p><strong>Your data stays on your device.</strong> Nothing you enter is uploaded to our servers or anywhere else. All processing happens on this device, and saved cases are kept only in this browser. We count anonymous page visits only, with no cookies.</p>
+  <p><strong>Clinical decision support only.</strong> This tool summarises published guidelines and does not replace clinical judgement, multidisciplinary review or the original documents. Enter no names, record numbers, dates of birth or other identifiers.</p>
+</details>
+
+<dialog id="dlgWelcome">
+  <div class="dlg">
+    <h2>Before you start</h2>
+    <p><svg class="shield big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3z"/><path class="tick" d="m8.5 12 2.5 2.5 4.5-5"/></svg> <strong>Your data stays on your device.</strong> Nothing you enter is uploaded to our servers or anywhere else. All processing happens on this device, and saved cases are kept only in this browser. We count anonymous page visits only, with no cookies.</p>
+    <p><strong>Clinical decision support only.</strong> This tool summarises published guidelines and does not replace clinical judgement, multidisciplinary review or the original documents. Enter no names, record numbers, dates of birth or other identifiers.</p>
+    <div class="btns"><button type="button" id="btnAck">I understand</button></div>
+  </div>
+</dialog>
 
 <main class="wrap">
 <form id="f" class="form" autocomplete="off" novalidate>

@@ -234,6 +234,12 @@
     jumpObs.observe($('recs'));
   }
 
+  // ---- first-visit notice ----
+  const KEY_ACK = 'pcyst.ack.v1';
+  if (!store.get(KEY_ACK, false)) open($('dlgWelcome'));
+  $('btnAck').addEventListener('click', () => { store.set(KEY_ACK, true); close($('dlgWelcome')); });
+  $('dlgWelcome').addEventListener('cancel', () => store.set(KEY_ACK, true));
+
   // ---- start ----
   writeForm(store.get(KEY_DRAFT, null));
 

@@ -4,7 +4,7 @@
  * The button stays hidden until FORM_ENDPOINT is set.
  */
 {
-  const FORM_ENDPOINT = ''; // e.g. https://formspree.io/f/abcdwxyz
+  const FORM_ENDPOINT = 'https://formspree.io/f/mgayoqdr';
   const $ = (id) => document.getElementById(id);
   const btn = $('btnFeedback'), dlg = $('dlgFeedback'), form = $('fbForm'), status = $('fbStatus');
   if (FORM_ENDPOINT && btn && dlg) {

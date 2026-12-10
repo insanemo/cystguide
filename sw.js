@@ -1,5 +1,5 @@
 /* Offline cache for the app shell. No data is sent anywhere; this only serves the app's own files. */
-const CACHE = 'cyst-guide-v0.3.3';
+const CACHE = 'cyst-guide-v0.3.4';
 const FILES = ['./', 'index.html', 'styles.css', 'rules.js', 'ap.js', 'app.js', 'analytics.js', 'feedback.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

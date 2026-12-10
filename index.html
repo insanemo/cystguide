@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; img-src 'self' data:; connect-src https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; img-src 'self' data:; connect-src https://cloudflareinsights.com https://formspree.io; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Pancreatic Cyst Guide</title>
 <meta name="claude:search" content="An offline clinical decision-support form for pancreatic cysts. You enter cyst size, worrisome and high-risk features and EUS fluid results, and it shows side-by-side management recommendations from Kyoto 2024, Fukuoka 2017, European 2018, AGA, ACG and ASGE guidelines, each with section citations. Clean white clinical layout with a teal accent; works like a guideline comparison calculator.">
@@ -28,6 +28,7 @@
     <button type="button" id="btnNew" class="ghost">New case</button>
     <button type="button" id="btnCases" class="ghost">Saved cases</button>
     <button type="button" id="btnAbout" class="ghost">About</button>
+    <button type="button" id="btnFeedback" class="ghost js-feedback" hidden>Feedback</button>
   </nav>
 </header>
 
@@ -225,12 +226,25 @@
   </div>
 </dialog>
 
+<dialog id="dlgFeedback">
+  <form class="dlg" id="fbForm" novalidate>
+    <h2>Contact us</h2>
+    <p class="fbwarn"><strong>Do not include patient information.</strong> No names, record numbers, dates of birth, dates of service or other identifiers. Describe cases in general terms only.</p>
+    <label>Topic<select name="topic"><option>General feedback</option><option>Possible error in a recommendation</option><option>Feature request</option><option>Something isn't working</option><option>Other</option></select></label>
+    <label>Message<textarea name="message" rows="6" maxlength="4000" required placeholder="What would you like to tell us?"></textarea></label>
+    <label>Your email (optional, if you'd like a reply)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+    <p class="hint">Only what you type in this form is sent. Your cases and results are never attached.</p>
+    <p id="fbStatus" class="fbstatus" role="status"></p>
+    <div class="btns"><button type="submit">Send</button><button type="button" class="ghost close">Close</button></div>
+  </form>
+</dialog>
+
 <dialog id="dlgAbout">
   <div class="dlg about">
     <h2>About this tool</h2>
     <p>The app applies each guideline's own criteria to the features you enter and shows where they agree and differ. Each finding and action cites the guideline section it comes from. It is for clinicians, as decision support. It does not diagnose and is not a medical device.</p>
     <h3>Privacy</h3>
-    <p>Nothing you enter leaves this device. Every calculation runs in your browser, and saved cases are stored only in this browser's local storage; clearing browser data deletes them. The live site uses Cloudflare Web Analytics to count anonymous page visits (pages viewed, country, browser and device type). It sets no cookies, collects no personal data, and never receives anything typed into the app or any result. Patient details are limited to age, sex, a comorbidity box and a family-history box; ages over 89 are stored as 90.</p>
+    <p>Nothing you enter leaves this device. Every calculation runs in your browser, and saved cases are stored only in this browser's local storage; clearing browser data deletes them. The live site uses Cloudflare Web Analytics to count anonymous page visits (pages viewed, country, browser and device type). It sets no cookies, collects no personal data, and never receives anything typed into the app or any result. The feedback form sends only the message you write in it (and your email, if you add one) through the Formspree form service. Patient details are limited to age, sex, a comorbidity box and a family-history box; ages over 89 are stored as 90.</p>
     <h3>Guidelines</h3>
     <ul class="refs">
       <li><b>Kyoto 2024.</b> Ohtsuka T, et al. International evidence-based Kyoto guidelines for the management of IPMN. Pancreatology 2024;24:255–270.</li>
@@ -253,12 +267,13 @@
 </dialog>
 
 <a href="#recs" class="jump" id="jump">See recommendations</a>
-<footer class="foot"><p><strong>Privacy:</strong> no case data is uploaded to our servers. Everything you enter stays on your device and is processed on your device; saved cases live only in this browser's local storage. To see how many people use the site, we count anonymous page visits with Cloudflare Web Analytics, which uses no cookies and never receives anything you type.</p><p><strong>Disclaimer:</strong> Cyst Guide is provided for informational and educational purposes, as clinical decision support for licensed healthcare professionals. It is not medical advice, does not establish a clinician-patient relationship, and is not a substitute for independent clinical judgment, multidisciplinary review or the original published guidelines. The guideline content is summarized and interpreted by the authors and may contain errors or omissions or become out of date. It is provided "as is", without warranty of any kind, express or implied, including accuracy, completeness or fitness for a particular purpose. The authors and operators accept no liability for any loss, injury or damage arising from use of, or reliance on, this tool or its output. Users are solely responsible for verifying all information and for all clinical decisions.</p></footer>
+<footer class="foot"><p><strong>Privacy:</strong> no case data is uploaded to our servers. Everything you enter stays on your device and is processed on your device; saved cases live only in this browser's local storage. To see how many people use the site, we count anonymous page visits with Cloudflare Web Analytics, which uses no cookies and never receives anything you type. If you use the feedback form, only the message you write there (and your email, if you add it) is sent to us.</p><p class="js-feedback" hidden><button type="button" class="ghost js-feedback" hidden>Contact us or send feedback</button></p><p><strong>Disclaimer:</strong> Cyst Guide is provided for informational and educational purposes, as clinical decision support for licensed healthcare professionals. It is not medical advice, does not establish a clinician-patient relationship, and is not a substitute for independent clinical judgment, multidisciplinary review or the original published guidelines. The guideline content is summarized and interpreted by the authors and may contain errors or omissions or become out of date. It is provided "as is", without warranty of any kind, express or implied, including accuracy, completeness or fitness for a particular purpose. The authors and operators accept no liability for any loss, injury or damage arising from use of, or reliance on, this tool or its output. Users are solely responsible for verifying all information and for all clinical decisions.</p></footer>
 <div id="toast" class="toast" role="status" hidden></div>
 
 <script src="rules.js"></script>
 <script src="ap.js"></script>
 <script src="app.js"></script>
 <script src="analytics.js"></script>
+<script src="feedback.js"></script>
 </body>
 </html>

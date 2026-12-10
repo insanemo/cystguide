@@ -128,3 +128,7 @@ dialog::backdrop{background:rgba(10,20,22,.5)}
 .apopts{display:flex;flex-wrap:wrap;gap:0 20px}
 .aptext{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:8px 0;max-height:420px;overflow:auto}
 @media print{.apbox .btns,.apbox .apopts,.apbox .hint,.apsel{display:none}}
+
+textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;resize:vertical}
+.fbwarn{background:var(--x0);border-radius:8px;padding:8px 10px;font-size:14px;margin:4px 0 8px}
+.fbstatus{font-size:14px;min-height:1.2em;margin:6px 0}.fbstatus.ok{color:var(--teal);font-weight:650}.fbstatus.warn{color:var(--c-surgery)}

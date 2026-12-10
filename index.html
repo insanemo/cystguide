@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; img-src 'self' data:; connect-src https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Pancreatic Cyst Guide</title>
 <meta name="claude:search" content="An offline clinical decision-support form for pancreatic cysts. You enter cyst size, worrisome and high-risk features and EUS fluid results, and it shows side-by-side management recommendations from Kyoto 2024, Fukuoka 2017, European 2018, AGA, ACG and ASGE guidelines, each with section citations. Clean white clinical layout with a teal accent; works like a guideline comparison calculator.">
@@ -31,7 +31,7 @@
   </nav>
 </header>
 
-<p class="privacy" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3z"/><path class="tick" d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><strong>Your data stays on your device.</strong> Nothing you enter is uploaded to our servers or anywhere else. All processing happens on this device, and saved cases are kept only in this browser.</span></p>
+<p class="privacy" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3z"/><path class="tick" d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><strong>Your data stays on your device.</strong> Nothing you enter is uploaded to our servers or anywhere else. All processing happens on this device, and saved cases are kept only in this browser. We count anonymous page visits only, with no cookies.</span></p>
 <p class="disclaimer" role="note"><strong>Clinical decision support only.</strong> This tool summarises published guidelines and does not replace clinical judgement, multidisciplinary review or the original documents. Enter no names, record numbers, dates of birth or other identifiers.</p>
 
 <main class="wrap">
@@ -230,7 +230,7 @@
     <h2>About this tool</h2>
     <p>The app applies each guideline's own criteria to the features you enter and shows where they agree and differ. Each finding and action cites the guideline section it comes from. It is for clinicians, as decision support. It does not diagnose and is not a medical device.</p>
     <h3>Privacy</h3>
-    <p>Nothing you enter leaves this device. The app makes no network requests, has no analytics, and stores saved cases only in this browser's local storage. Clearing browser data deletes them. Patient details are limited to age, sex, a comorbidity box and a family-history box; ages over 89 are stored as 90.</p>
+    <p>Nothing you enter leaves this device. Every calculation runs in your browser, and saved cases are stored only in this browser's local storage; clearing browser data deletes them. The live site uses Cloudflare Web Analytics to count anonymous page visits (pages viewed, country, browser and device type). It sets no cookies, collects no personal data, and never receives anything typed into the app or any result. Patient details are limited to age, sex, a comorbidity box and a family-history box; ages over 89 are stored as 90.</p>
     <h3>Guidelines</h3>
     <ul class="refs">
       <li><b>Kyoto 2024.</b> Ohtsuka T, et al. International evidence-based Kyoto guidelines for the management of IPMN. Pancreatology 2024;24:255–270.</li>
@@ -253,11 +253,12 @@
 </dialog>
 
 <a href="#recs" class="jump" id="jump">See recommendations</a>
-<footer class="foot"><p><strong>Privacy:</strong> no data is uploaded to our servers. Everything you enter stays on your device and is processed on your device. The app makes no network requests after it loads, and saved cases live only in this browser's local storage.</p><p><strong>Disclaimer:</strong> Cyst Guide is provided for informational and educational purposes, as clinical decision support for licensed healthcare professionals. It is not medical advice, does not establish a clinician-patient relationship, and is not a substitute for independent clinical judgment, multidisciplinary review or the original published guidelines. The guideline content is summarized and interpreted by the authors and may contain errors or omissions or become out of date. It is provided "as is", without warranty of any kind, express or implied, including accuracy, completeness or fitness for a particular purpose. The authors and operators accept no liability for any loss, injury or damage arising from use of, or reliance on, this tool or its output. Users are solely responsible for verifying all information and for all clinical decisions.</p></footer>
+<footer class="foot"><p><strong>Privacy:</strong> no case data is uploaded to our servers. Everything you enter stays on your device and is processed on your device; saved cases live only in this browser's local storage. To see how many people use the site, we count anonymous page visits with Cloudflare Web Analytics, which uses no cookies and never receives anything you type.</p><p><strong>Disclaimer:</strong> Cyst Guide is provided for informational and educational purposes, as clinical decision support for licensed healthcare professionals. It is not medical advice, does not establish a clinician-patient relationship, and is not a substitute for independent clinical judgment, multidisciplinary review or the original published guidelines. The guideline content is summarized and interpreted by the authors and may contain errors or omissions or become out of date. It is provided "as is", without warranty of any kind, express or implied, including accuracy, completeness or fitness for a particular purpose. The authors and operators accept no liability for any loss, injury or damage arising from use of, or reliance on, this tool or its output. Users are solely responsible for verifying all information and for all clinical decisions.</p></footer>
 <div id="toast" class="toast" role="status" hidden></div>
 
 <script src="rules.js"></script>
 <script src="ap.js"></script>
 <script src="app.js"></script>
+<script src="analytics.js"></script>
 </body>
 </html>

@@ -151,3 +151,12 @@ textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;col
   .topnav button{min-height:38px;padding:0 10px;font-size:14px;flex:1 0 auto}
   .wrap{padding-top:14px}
 }
+
+.sharegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.sharebtn{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;justify-content:flex-start}
+.sharebtn:hover{border-color:var(--teal)}
+.sharebtn .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--teal)}
+.dot[data-c=wa]{background:#25d366}.dot[data-c=x]{background:var(--ink)}.dot[data-c=li]{background:#0a66c2}.dot[data-c=fb]{background:#1877f2}.dot[data-c=em]{background:var(--c-refer)}.dot[data-c=cp]{background:var(--teal)}
+.shareurl{text-align:center;color:var(--mute);margin:6px 0 10px}
+.footbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px!important}
+.footbtns button{min-height:40px;font-size:14px}
